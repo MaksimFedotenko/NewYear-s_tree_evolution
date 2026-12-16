@@ -73,7 +73,12 @@ html:fullscreen,html:-webkit-full-screen{background:#0b2035}
   .item{padding:8px}
   .toolbar button{font-size:13px;padding:8px}
 }
-</style></head><body><div id="gameScroll" tabindex="0" role="region" aria-label="Игровая область"><main><div class="toolbar"><header><div><small>Твои снежинки</small><strong id="balance">0</strong></div><div><small>За клик / в секунду</small><strong id="rates">+1 / 0</strong></div></header><section class="panel" aria-label="Настройки звука"><div class="row"><button id="musicToggle" aria-pressed="true">🎵 Музыка: вкл</button><button id="effectsToggle" aria-pressed="true">🔔 Звуки: вкл</button><button id="fullscreenToggle" type="button" aria-pressed="false">⛶ На весь экран</button></div><p id="fullscreenStatus" role="status" hidden></p><a id="standaloneLink" target="_blank" rel="noopener noreferrer" hidden>Открыть игру отдельно</a><small class="audio-note">Звук запускается после первого нажатия. Музыка: 1st December — David Zachary.</small><audio id="bgMusic" src="assets/audio/christmas-lofi.mp3" loop preload="auto"></audio></section></div><div class="layout"><div class="primary" tabindex="0" role="region" aria-label="Игровая сцена и улучшения"><div class="center-col" tabindex="0" role="region" aria-label="Ёлочка и подарки"><section class="panel scene-panel"><h1 id="stage"></h1><div class="sceneWrap"><button class="scene" id="scene" aria-label="Получить снежинки"><svg viewBox="0 -35 320 335" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#102b49"/><stop offset="1" stop-color="#426781"/></linearGradient><linearGradient id="green"><stop stop-color="#429d76"/><stop offset="1" stop-color="#10503e"/></linearGradient><radialGradient id="glow"><stop stop-color="#ffe7a2" stop-opacity=".8"/><stop offset="1" stop-color="#ffe7a2" stop-opacity="0"/></radialGradient><radialGradient id="magicGlow"><stop stop-color="#b9c9ff" stop-opacity=".85"/><stop offset="1" stop-color="#a481ff" stop-opacity="0"/></radialGradient></defs><rect y="-35" width="320" height="335" fill="url(#sky)"/><circle cx="264" cy="47" r="25" fill="#fff1ce"/><g fill="#203f53"><path d="M5 234L42 117L79 234Z M246 236L280 123L314 236Z M42 238L71 155L100 238Z"/></g><path d="M0 245Q80 219 160 245T320 237V300H0Z" fill="#dbeaf3"/><ellipse cx="160" cy="271" rx="95" ry="15" fill="#a5c1d5"/><g id="fireworks" pointer-events="none"/><g id="tree"><g transform="translate(160 263)"><rect x="-13" y="-35" width="26" height="35" rx="4" fill="#8d5b39"/><path d="M0 -258Q-19 -210 -60 -172L-36 -174Q-68 -125 -99 -98L-66 -102Q-91 -57 -125 -26Q-65 -6 0 -18Q65 -6 125 -26Q91 -57 66 -102L99 -98Q68 -125 36 -174L60 -172Q19 -210 0 -258Z" fill="url(#green)"/><g fill="#e1f1eb" opacity=".9"><path d="M0 -258L-40 -191Q0 -202 40 -191Z M-59 -149Q0 -126 59 -149L44 -128Q0 -111 -44 -128Z M-96 -76Q0 -48 96 -76L76 -53Q0 -29 -76 -53Z"/></g><g id="ornaments"/></g></g><g id="gifts"/><g id="santa" transform="translate(34 264)" pointer-events="none"><ellipse cx="0" cy="3" rx="19" ry="5" fill="#91afc3" opacity=".65"/><path d="M-11 -7V1H-2V-8M3 -8V1H12V-7" fill="#283344" stroke="#283344" stroke-width="3" stroke-linejoin="round"/><path d="M-12 -30Q-21 -23 -18 -11L-12 -8M12 -30Q20 -23 18 -11L12 -8" fill="none" stroke="#b52d42" stroke-width="8" stroke-linecap="round"/><circle cx="-18" cy="-10" r="4" fill="#f5f0e5"/><circle cx="18" cy="-10" r="4" fill="#f5f0e5"/><path d="M-10 -32Q0 -37 10 -32L15 -8Q0 -3 -15 -8Z" fill="#c53a4c" stroke="#8f293b" stroke-width="1"/><path d="M0 -30V-7M-14 -9Q0 -4 14 -9" stroke="#fff4df" stroke-width="4" fill="none"/><path d="M-13 -16H13" stroke="#30333c" stroke-width="4"/><rect x="-3" y="-19" width="6" height="6" rx="1" fill="#f3c65e"/><circle cx="0" cy="-40" r="10" fill="#f4c6a0"/><path d="M-10 -39Q-13 -30 0 -24Q13 -30 10 -39Q5 -33 0 -36Q-5 -33 -10 -39" fill="#fff8ed"/><circle cx="-3.5" cy="-42" r="1" fill="#283344"/><circle cx="3.5" cy="-42" r="1" fill="#283344"/><circle cy="-39" r="2" fill="#e79c85"/><path d="M-12 -47Q-10 -61 0 -62Q10 -60 12 -47Z" fill="#c53a4c"/><rect x="-13" y="-49" width="26" height="5" rx="2.5" fill="#fff4df"/><circle cy="-62" r="4" fill="#fff4df"/><path d="M23 -49V2" stroke="#a8d7e9" stroke-width="2.5" stroke-linecap="round"/><path d="M23 -57L26 -51L32 -49L26 -46L23 -40L20 -46L14 -49L20 -51Z" fill="#e8faff" stroke="#8dc6df" stroke-width=".7"/></g><g id="snowflakes" pointer-events="none"/></svg></button><button id="santaGift" aria-label="Поговорить с Дедом Морозом"><span>🎁</span></button></div><div class="row muted"><span id="level"></span><span id="progress"></span></div><div class="bar"><div id="bar"></div></div><button id="click" class="wide">Получить снежинки</button><p class="muted" id="mult"></p><div id="toast" role="status"></div></section><section class="panel gift-panel"><h2>🎅 Подарки Деда Мороза</h2><button id="gift" class="wide gold">🎁 Подарок</button><small>Подарок каждые 3 минуты. Бесплатно или ×3 за добровольный просмотр рекламы.</small></section></div><div class="left-col" tabindex="0" role="region" aria-label="Улучшения и достижения"><section class="panel upgrades-panel"><h2>Волшебство и помощники</h2><div class="shop" id="upgrades"></div></section><section class="panel achievements-panel"><h2>🏆 Достижения</h2><p id="achievementSummary" class="muted"></p><div id="achievements"></div></section><footer><button id="reset">Начать заново</button></footer></div></div><div class="right-col" tabindex="0" role="region" aria-label="Магазин украшений"><section class="panel shop-panel"><h2>Украшения <span id="collection" class="muted"></span></h2><p class="muted">Развивай ёлку, чтобы открывать новые украшения. Некоторые игрушки представлены одним экземпляром, шары — наборами. Следующий уровень зависит от всех заработанных снежинок, даже потраченных.</p><div class="shop" id="shop"></div></section></div></div><dialog id="giftDialog"><h2>🎅 Подарок от Деда Мороза</h2><p id="giftAmount"></p><button id="freeGift">Забрать бесплатно</button><button id="adGift" class="gold">Смотреть рекламу ×3</button><p id="adStatus" class="muted" role="status"></p><button id="closeGift">Позже</button></dialog></main></div><script>
+
+#cloudStatus{display:block;font-size:12px;color:#b4d2e3;margin-top:8px;line-height:1.35}
+#cloudSaveNow{font-size:11px;padding:4px 8px;min-height:28px;margin-top:4px;background:#23475d}#cloudStatus[data-kind="ok"]{color:#a7e8ba}#cloudStatus[data-kind="warn"]{color:#ffe3a0}
+#cloudConflict{max-width:420px;line-height:1.4}#cloudConflict .save-choice{background:#23475d;padding:12px;border-radius:12px;margin:10px 0}
+#cloudConflict .save-choice p{font-size:14px;margin:6px 0}
+</style></head><body><div id="gameScroll" tabindex="0" role="region" aria-label="Игровая область"><main><div class="toolbar"><header><div><small>Твои снежинки</small><strong id="balance">0</strong><small id="cloudStatus" role="status" aria-live="polite">Загрузка…</small><button id="cloudSaveNow" type="button" hidden>Сохранить сейчас</button></div><div><small>За клик / в секунду</small><strong id="rates">+1 / 0</strong></div></header><section class="panel" aria-label="Настройки звука"><div class="row"><button id="musicToggle" aria-pressed="true">🎵 Музыка: вкл</button><button id="effectsToggle" aria-pressed="true">🔔 Звуки: вкл</button><button id="fullscreenToggle" type="button" aria-pressed="false">⛶ На весь экран</button></div><p id="fullscreenStatus" role="status" hidden></p><a id="standaloneLink" target="_blank" rel="noopener noreferrer" hidden>Открыть игру отдельно</a><small class="audio-note">Звук запускается после первого нажатия. Музыка: 1st December — David Zachary.</small><audio id="bgMusic" src="assets/audio/christmas-lofi.mp3" loop preload="auto"></audio></section></div><div class="layout"><div class="primary" tabindex="0" role="region" aria-label="Игровая сцена и улучшения"><div class="center-col" tabindex="0" role="region" aria-label="Ёлочка и подарки"><section class="panel scene-panel"><h1 id="stage"></h1><div class="sceneWrap"><button class="scene" id="scene" aria-label="Получить снежинки"><svg viewBox="0 -35 320 335" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#102b49"/><stop offset="1" stop-color="#426781"/></linearGradient><linearGradient id="green"><stop stop-color="#429d76"/><stop offset="1" stop-color="#10503e"/></linearGradient><radialGradient id="glow"><stop stop-color="#ffe7a2" stop-opacity=".8"/><stop offset="1" stop-color="#ffe7a2" stop-opacity="0"/></radialGradient><radialGradient id="magicGlow"><stop stop-color="#b9c9ff" stop-opacity=".85"/><stop offset="1" stop-color="#a481ff" stop-opacity="0"/></radialGradient></defs><rect y="-35" width="320" height="335" fill="url(#sky)"/><circle cx="264" cy="47" r="25" fill="#fff1ce"/><g fill="#203f53"><path d="M5 234L42 117L79 234Z M246 236L280 123L314 236Z M42 238L71 155L100 238Z"/></g><path d="M0 245Q80 219 160 245T320 237V300H0Z" fill="#dbeaf3"/><ellipse cx="160" cy="271" rx="95" ry="15" fill="#a5c1d5"/><g id="fireworks" pointer-events="none"/><g id="tree"><g transform="translate(160 263)"><rect x="-13" y="-35" width="26" height="35" rx="4" fill="#8d5b39"/><path d="M0 -258Q-19 -210 -60 -172L-36 -174Q-68 -125 -99 -98L-66 -102Q-91 -57 -125 -26Q-65 -6 0 -18Q65 -6 125 -26Q91 -57 66 -102L99 -98Q68 -125 36 -174L60 -172Q19 -210 0 -258Z" fill="url(#green)"/><g fill="#e1f1eb" opacity=".9"><path d="M0 -258L-40 -191Q0 -202 40 -191Z M-59 -149Q0 -126 59 -149L44 -128Q0 -111 -44 -128Z M-96 -76Q0 -48 96 -76L76 -53Q0 -29 -76 -53Z"/></g><g id="ornaments"/></g></g><g id="gifts"/><g id="santa" transform="translate(34 264)" pointer-events="none"><ellipse cx="0" cy="3" rx="19" ry="5" fill="#91afc3" opacity=".65"/><path d="M-11 -7V1H-2V-8M3 -8V1H12V-7" fill="#283344" stroke="#283344" stroke-width="3" stroke-linejoin="round"/><path d="M-12 -30Q-21 -23 -18 -11L-12 -8M12 -30Q20 -23 18 -11L12 -8" fill="none" stroke="#b52d42" stroke-width="8" stroke-linecap="round"/><circle cx="-18" cy="-10" r="4" fill="#f5f0e5"/><circle cx="18" cy="-10" r="4" fill="#f5f0e5"/><path d="M-10 -32Q0 -37 10 -32L15 -8Q0 -3 -15 -8Z" fill="#c53a4c" stroke="#8f293b" stroke-width="1"/><path d="M0 -30V-7M-14 -9Q0 -4 14 -9" stroke="#fff4df" stroke-width="4" fill="none"/><path d="M-13 -16H13" stroke="#30333c" stroke-width="4"/><rect x="-3" y="-19" width="6" height="6" rx="1" fill="#f3c65e"/><circle cx="0" cy="-40" r="10" fill="#f4c6a0"/><path d="M-10 -39Q-13 -30 0 -24Q13 -30 10 -39Q5 -33 0 -36Q-5 -33 -10 -39" fill="#fff8ed"/><circle cx="-3.5" cy="-42" r="1" fill="#283344"/><circle cx="3.5" cy="-42" r="1" fill="#283344"/><circle cy="-39" r="2" fill="#e79c85"/><path d="M-12 -47Q-10 -61 0 -62Q10 -60 12 -47Z" fill="#c53a4c"/><rect x="-13" y="-49" width="26" height="5" rx="2.5" fill="#fff4df"/><circle cy="-62" r="4" fill="#fff4df"/><path d="M23 -49V2" stroke="#a8d7e9" stroke-width="2.5" stroke-linecap="round"/><path d="M23 -57L26 -51L32 -49L26 -46L23 -40L20 -46L14 -49L20 -51Z" fill="#e8faff" stroke="#8dc6df" stroke-width=".7"/></g><g id="snowflakes" pointer-events="none"/></svg></button><button id="santaGift" aria-label="Поговорить с Дедом Морозом"><span>🎁</span></button></div><div class="row muted"><span id="level"></span><span id="progress"></span></div><div class="bar"><div id="bar"></div></div><button id="click" class="wide">Получить снежинки</button><p class="muted" id="mult"></p><div id="toast" role="status"></div></section><section class="panel gift-panel"><h2>🎅 Подарки Деда Мороза</h2><button id="gift" class="wide gold">🎁 Подарок</button><small>Подарок каждые 3 минуты. Бесплатно или ×3 за добровольный просмотр рекламы.</small></section></div><div class="left-col" tabindex="0" role="region" aria-label="Улучшения и достижения"><section class="panel upgrades-panel"><h2>Волшебство и помощники</h2><div class="shop" id="upgrades"></div></section><section class="panel achievements-panel"><h2>🏆 Достижения</h2><p id="achievementSummary" class="muted"></p><div id="achievements"></div></section><footer><button id="reset">Начать заново</button></footer></div></div><div class="right-col" tabindex="0" role="region" aria-label="Магазин украшений"><section class="panel shop-panel"><h2>Украшения <span id="collection" class="muted"></span></h2><p class="muted">Развивай ёлку, чтобы открывать новые украшения. Некоторые игрушки представлены одним экземпляром, шары — наборами. Следующий уровень зависит от всех заработанных снежинок, даже потраченных.</p><div class="shop" id="shop"></div></section></div></div><dialog id="giftDialog"><h2>🎅 Подарок от Деда Мороза</h2><p id="giftAmount"></p><button id="freeGift">Забрать бесплатно</button><button id="adGift" class="gold">Смотреть рекламу ×3</button><p id="adStatus" class="muted" role="status"></p><button id="closeGift">Позже</button></dialog></main><dialog id="cloudConflict" aria-labelledby="cloudConflictTitle"><h2 id="cloudConflictTitle">Два разных сохранения</h2><p>На другом устройстве появился другой прогресс. Выбери, с какого продолжить. Прогресс не суммируется.</p><div class="save-choice"><b>Облако VK</b><p id="cloudVersion"></p><button id="useCloud" class="gold">Продолжить из облака</button></div><div class="save-choice"><b>На этом устройстве</b><p id="localVersion"></p><button id="useLocal">Оставить этот прогресс</button></div><small>Другое сохранение останется резервной копией на этом устройстве, если доступно локальное хранилище.</small></dialog></div><script>
 'use strict';const $=id=>document.getElementById(id), key='christmas-tree-v0105';const fresh=()=>({snow:0,total:0,power:1,helpers:0,decor:[],last:Date.now(),gift:Date.now()+180000,giftAmount:0,clicks:0,claimed:[]});
 
 // v0.12.2-VK UI only: Fullscreen API, with an explicit iframe/browser fallback.
@@ -153,7 +158,8 @@ const sounds={click:[84],magic:[72,76,81,88],helper:[67,72,76],decor:[76,79,84],
  for(const [id,k] of [['musicToggle','music'],['effectsToggle','fx']])$(id).onclick=()=>{settings[k]=!settings[k];saveSettings();sync();};
  document.addEventListener('pointerdown',start,{capture:true});document.addEventListener('keydown',start,{capture:true});document.addEventListener('click',start,{capture:true});document.addEventListener('visibilitychange',sync);window.addEventListener('pagehide',()=>pause(true));window.addEventListener('pageshow',()=>pause(false));sync();return {play,pause};
 })();
-let adBusy=false,platformPaused=false,adSdk=null,gameplay=false;let s=fresh();try{const a=JSON.parse(localStorage.getItem(key));if(a&&Number.isFinite(a.snow)&&Array.isArray(a.decor))s={...s,...a}}catch{}const stages=['Маленький росток','Молодая ёлочка','Лесная ель','Домашняя ёлка','Праздничная ёлка','Серебряная ёлка','Золотая ёлка','Волшебная ёлка','Королевская ёлка','Легендарная ёлка'],limits=[0,150,1000,6000,30000,150000,750000,4000000,20000000,100000000],items=[['🔴','Красные шары',100,1,0],['🟡','Золотые шары',350,2,0],['💡','Гирлянда',1000,0,2],['🎁','Подарки',3000,3,0],['⭐','Простая звезда',10000,5,0],['✨','Волшебные огни',30000,0,8]];items.push(...[["🍬", "Конфеты", 130, 1, 0], ["🎀", "Красные банты", 145, 0, 1], ["🔔", "Колокольчики", 400, 2, 0], ["❄️", "Хрустальные снежинки", 500, 0, 2], ["🍪", "Имбирные пряники", 550, 2, 0], ["🧸", "Медвежата", 900, 3, 0], ["🪶", "Серебряные перья", 1400, 0, 3], ["🍭", "Леденцы", 2200, 4, 0], ["🎗️", "Серебряная мишура", 3500, 0, 4], ["🦌", "Олени", 6500, 5, 0], ["🧦", "Новогодние носочки", 9500, 0, 5], ["🌟", "Золотая мишура", 18000, 0, 7], ["🕯️", "Свечи", 25000, 7, 0], ["💎", "Изумруды", 35000, 0, 9], ["🌙", "Лунные подвески", 65000, 10, 0], ["🚂", "Новогодний поезд", 95000, 0, 12], ["🔮", "Магические сферы", 180000, 15, 0], ["⭐", "Золотая звезда", 280000, 5, 18], ["🌟", "Хрустальная звезда", 550000, 30, 18], ["🎆", "Праздничный салют", 850000, 0, 30], ["🌟", "Легендарная звезда", 1200000, 70, 18]]);const unlockLevels=[2,4,5,6,8,9,...[2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 7, 8, 8, 9, 9, 10, 10, 10]];items.forEach((item,i)=>{item[2]*=[1,1,1,2,3,5,8,12,20,30,50][unlockLevels[i]]});const starIds=[4,23,24,26], activeStar=()=>starIds.filter(i=>s.decor.includes(i)).at(-1), starReady=i=>!starIds.includes(i)||i===4||s.decor.includes(starIds[starIds.indexOf(i)-1]);const levelIndex=()=>limits.reduce((a,t,i)=>s.total>=t?i:a,0), multiplier=()=>[1,1,2,3,4,5,7,9,12,16][levelIndex()], gain=()=>(s.power+s.decor.reduce((a,i)=>a+(!starIds.includes(i)||i===activeStar()?items[i][3]:0),0))*multiplier(), passive=()=>s.helpers*0.5+(s.decor.reduce((a,i)=>a+(!starIds.includes(i)||i===activeStar()?items[i][4]:0),0))*multiplier(), earn=n=>{s.snow+=n;s.total+=n},fmt=n=>Math.floor(n).toLocaleString('ru-RU');function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{$('toast').textContent='Сохранение недоступно в этом браузере'}}function tick(){let now=Date.now();if(adBusy||platformPaused){s.last=now;return}let dt=Math.max(0,Math.min(7200,(now-s.last)/1000));earn(dt*passive());s.last=now}let offline=Math.floor(Math.min(7200,Math.max(0,(Date.now()-s.last)/1000))*passive());tick();if(offline>0)$('toast').textContent='Пока тебя не было: +'+fmt(offline)+' ❄';function card(parent,emoji,name,desc,action){let d=document.createElement('div');d.className='item';d.innerHTML=`<span class="emoji">${emoji}</span><b>${name}</b><small>${desc}</small><button></button>`;parent.append(d);let b=d.querySelector('button');b.onclick=action;return b}const pc=()=>Math.floor(75*1.85**(s.power-1)),hc=()=>200;function buy(cost,fn,sound="decor"){if(adBusy||platformPaused)return;tick();if(s.snow>=cost){s.snow-=cost;fn();audio.play(sound);save();render()}}const pb=card($('upgrades'),'🪄','Волшебство','+1 к базовому клику',()=>buy(pc(),()=>s.power++,"magic")),hb=card($('upgrades'),'⛄','Снеговик','+0,5 ❄/с',()=>buy(hc(),()=>s.helpers++,"helper"));const helperCard=hb.parentElement, helperCount=document.createElement('small');helperCard.insertBefore(helperCount,hb);const bulk=document.createElement('div');bulk.className='bulk-buy';helperCard.append(bulk);bulk.append(hb);const helperButtons=[1,10,100].map((n,i)=>{const b=i===0?hb:document.createElement('button');if(i)bulk.append(b);b.innerHTML=`×${n}<span>❄ ${fmt(hc()*n)}</span>`;b.setAttribute('aria-label',`Купить ${n} снеговиков за ${hc()*n} снежинок`);b.onclick=()=>buy(hc()*n,()=>s.helpers+=n,"helper");return [n,b]});const buttons=items.map((a,i)=>card($('shop'),a[0],a[1],[a[3]?`+${a[3]} к базовому клику`:"",a[4]?`+${a[4]} к базовому доходу/с`:""].filter(Boolean).join(" · "),()=>{if(!s.decor.includes(i)&&levelIndex()+1>=unlockLevels[i]&&starReady(i))buy(a[2],()=>s.decor.push(i))}));buttons.forEach(b=>{const hint=document.createElement('span');hint.className='unlock muted';b.before(hint)});buttons.map((b,i)=>({b,i})).sort((a,b)=>unlockLevels[a.i]-unlockLevels[b.i]).forEach(({b})=>$('shop').append(b.parentElement));let lastArt='';function art(stage){let signature=stage+':'+s.decor.join(',');if(signature===lastArt)return;lastArt=signature;$('tree').style.transform=`scale(${.22+stage*.078})`;let o='',g='',sky='';const has=i=>s.decor.includes(i);
+const vkContext=location.protocol!=='file:'&&(location.search.includes('vk_app_id=')||window.parent!==window||Boolean(window.ReactNativeWebView));
+let adBusy=false,platformPaused=false,adSdk=null,gameplay=false,cloudBlocked=vkContext,cloudSuspended=false;let s=fresh();if(!vkContext)try{const a=JSON.parse(localStorage.getItem(key));if(a&&Number.isFinite(a.snow)&&Array.isArray(a.decor))s={...s,...a}}catch{}const stages=['Маленький росток','Молодая ёлочка','Лесная ель','Домашняя ёлка','Праздничная ёлка','Серебряная ёлка','Золотая ёлка','Волшебная ёлка','Королевская ёлка','Легендарная ёлка'],limits=[0,150,1000,6000,30000,150000,750000,4000000,20000000,100000000],items=[['🔴','Красные шары',100,1,0],['🟡','Золотые шары',350,2,0],['💡','Гирлянда',1000,0,2],['🎁','Подарки',3000,3,0],['⭐','Простая звезда',10000,5,0],['✨','Волшебные огни',30000,0,8]];items.push(...[["🍬", "Конфеты", 130, 1, 0], ["🎀", "Красные банты", 145, 0, 1], ["🔔", "Колокольчики", 400, 2, 0], ["❄️", "Хрустальные снежинки", 500, 0, 2], ["🍪", "Имбирные пряники", 550, 2, 0], ["🧸", "Медвежата", 900, 3, 0], ["🪶", "Серебряные перья", 1400, 0, 3], ["🍭", "Леденцы", 2200, 4, 0], ["🎗️", "Серебряная мишура", 3500, 0, 4], ["🦌", "Олени", 6500, 5, 0], ["🧦", "Новогодние носочки", 9500, 0, 5], ["🌟", "Золотая мишура", 18000, 0, 7], ["🕯️", "Свечи", 25000, 7, 0], ["💎", "Изумруды", 35000, 0, 9], ["🌙", "Лунные подвески", 65000, 10, 0], ["🚂", "Новогодний поезд", 95000, 0, 12], ["🔮", "Магические сферы", 180000, 15, 0], ["⭐", "Золотая звезда", 280000, 5, 18], ["🌟", "Хрустальная звезда", 550000, 30, 18], ["🎆", "Праздничный салют", 850000, 0, 30], ["🌟", "Легендарная звезда", 1200000, 70, 18]]);const unlockLevels=[2,4,5,6,8,9,...[2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 7, 8, 8, 9, 9, 10, 10, 10]];items.forEach((item,i)=>{item[2]*=[1,1,1,2,3,5,8,12,20,30,50][unlockLevels[i]]});const starIds=[4,23,24,26], activeStar=()=>starIds.filter(i=>s.decor.includes(i)).at(-1), starReady=i=>!starIds.includes(i)||i===4||s.decor.includes(starIds[starIds.indexOf(i)-1]);const levelIndex=()=>limits.reduce((a,t,i)=>s.total>=t?i:a,0), multiplier=()=>[1,1,2,3,4,5,7,9,12,16][levelIndex()], gain=()=>(s.power+s.decor.reduce((a,i)=>a+(!starIds.includes(i)||i===activeStar()?items[i][3]:0),0))*multiplier(), passive=()=>s.helpers*0.5+(s.decor.reduce((a,i)=>a+(!starIds.includes(i)||i===activeStar()?items[i][4]:0),0))*multiplier(), earn=n=>{s.snow+=n;s.total+=n},fmt=n=>Math.floor(n).toLocaleString('ru-RU');function save(){persistLocal()}function tick(){let now=Date.now();if(cloudBlocked||cloudSuspended)return;if(adBusy||platformPaused){s.last=now;return}let dt=Math.max(0,Math.min(7200,(now-s.last)/1000));earn(dt*passive());s.last=now}if(!vkContext){let offline=Math.floor(Math.min(7200,Math.max(0,(Date.now()-s.last)/1000))*passive());tick();if(offline>0)$('toast').textContent='Пока тебя не было: +'+fmt(offline)+' ❄';}function card(parent,emoji,name,desc,action){let d=document.createElement('div');d.className='item';d.innerHTML=`<span class="emoji">${emoji}</span><b>${name}</b><small>${desc}</small><button></button>`;parent.append(d);let b=d.querySelector('button');b.onclick=action;return b}const pc=()=>Math.floor(75*1.85**(s.power-1)),hc=()=>200;function buy(cost,fn,sound="decor"){if(adBusy||platformPaused||cloudBlocked||cloudSuspended)return;tick();if(s.snow>=cost){s.snow-=cost;fn();audio.play(sound);importantSave();render()}}const pb=card($('upgrades'),'🪄','Волшебство','+1 к базовому клику',()=>buy(pc(),()=>s.power++,"magic")),hb=card($('upgrades'),'⛄','Снеговик','+0,5 ❄/с',()=>buy(hc(),()=>s.helpers++,"helper"));const helperCard=hb.parentElement, helperCount=document.createElement('small');helperCard.insertBefore(helperCount,hb);const bulk=document.createElement('div');bulk.className='bulk-buy';helperCard.append(bulk);bulk.append(hb);const helperButtons=[1,10,100].map((n,i)=>{const b=i===0?hb:document.createElement('button');if(i)bulk.append(b);b.innerHTML=`×${n}<span>❄ ${fmt(hc()*n)}</span>`;b.setAttribute('aria-label',`Купить ${n} снеговиков за ${hc()*n} снежинок`);b.onclick=()=>buy(hc()*n,()=>s.helpers+=n,"helper");return [n,b]});const buttons=items.map((a,i)=>card($('shop'),a[0],a[1],[a[3]?`+${a[3]} к базовому клику`:"",a[4]?`+${a[4]} к базовому доходу/с`:""].filter(Boolean).join(" · "),()=>{if(!s.decor.includes(i)&&levelIndex()+1>=unlockLevels[i]&&starReady(i))buy(a[2],()=>s.decor.push(i))}));buttons.forEach(b=>{const hint=document.createElement('span');hint.className='unlock muted';b.before(hint)});buttons.map((b,i)=>({b,i})).sort((a,b)=>unlockLevels[a.i]-unlockLevels[b.i]).forEach(({b})=>$('shop').append(b.parentElement));let lastArt='';function art(stage){let signature=stage+':'+s.decor.join(',');if(signature===lastArt)return;lastArt=signature;$('tree').style.transform=`scale(${.22+stage*.078})`;let o='',g='',sky='';const has=i=>s.decor.includes(i);
 // Curated, non-overlapping positions; each item keeps its own slots.
 const positions={0:[[-18,-207],[-38,-151],[39,-113],[-72,-52],[45,-31]],1:[[18,-185],[29,-150],[-48,-108],[78,-53],[-29,-31]],6:[[-15,-170]],7:[[12,-124]],8:[[-35,-185]],9:[[39,-169],[-87,-32]],10:[[-17,-105]],11:[[64,-76]],12:[[0,-226]],13:[[55,-94]],15:[[-56,-77]],16:[[20,-53]],18:[[-96,-31]],19:[[0,-150]],20:[[-12,-74]]};
 const place=(i,draw)=>{if(has(i))for(const [x,y] of positions[i])o+=`<g transform="translate(${x} ${y})">${draw()}</g>`};
@@ -205,21 +211,21 @@ const achievements=[
 ['level5','Праздничная ёлка','Достигни 5 уровня',5,500,()=>levelIndex()+1],
 ['level8','Зимнее чудо','Достигни 8 уровня',8,10000,()=>levelIndex()+1],
 ['level10','Новогодняя легенда','Достигни 10 уровня',10,100000,()=>levelIndex()+1]];
-function claim(a){if(adBusy||platformPaused)return;tick();if(s.claimed.includes(a[0])||a[5]()<a[3])return;s.claimed.push(a[0]);earn(a[4]);audio.play("achievement");$('toast').textContent='Достижение: '+a[1]+' · +'+fmt(a[4])+' ❄';save();render()}
+function claim(a){if(adBusy||platformPaused||cloudBlocked||cloudSuspended)return;tick();if(s.claimed.includes(a[0])||a[5]()<a[3])return;s.claimed.push(a[0]);earn(a[4]);audio.play("achievement");$('toast').textContent='Достижение: '+a[1]+' · +'+fmt(a[4])+' ❄';importantSave();render()}
 const achievementCards=achievements.map(a=>{let d=document.createElement('div');d.className='achievement';d.innerHTML=`<b>${a[1]}</b><p class="muted">${a[2]}</p><div class="row muted"><span class="count"></span><span>+${fmt(a[4])} ❄</span></div><div class="bar"><div></div></div><button></button>`;$('achievements').append(d);d.querySelector('button').onclick=()=>claim(a);return d});
 function renderAchievements(){let ready=0;achievements.forEach((a,i)=>{let d=achievementCards[i],done=s.claimed.includes(a[0]),n=Math.min(a[3],a[5]()),available=n>=a[3]&&!done,b=d.querySelector('button');if(available)ready++;d.classList.toggle('done',done);d.classList.toggle('ready',available);d.querySelector('.count').textContent=fmt(n)+' / '+fmt(a[3]);d.querySelector('.bar div').style.width=100*n/a[3]+'%';b.disabled=!available;b.textContent=done?'✓ Награда получена':available?'Получить +'+fmt(a[4])+' ❄':'В процессе'});$('achievementSummary').textContent='Получено: '+s.claimed.length+' / '+achievements.length+' · Доступно наград: '+ready}
 function bonusText(c,p,m){return [c?`${c>0?'+':''}${fmt(c*m)} ❄/клик`:'',p?`${p>0?'+':''}${(p*m).toLocaleString('ru-RU',{maximumFractionDigits:1})} ❄/с`:''].filter(Boolean).join(' · ')||'Без изменения дохода'}
 function updateBonusLabels(stage){const m=multiplier();pb.parentElement.querySelector('small').textContent=bonusText(1,0,m);helperCard.querySelector('small').textContent=bonusText(0,0.5,1);buttons.forEach((b,i)=>{const a=items[i],owned=s.decor.includes(i),star=starIds.includes(i),active=activeStar(),locked=stage+1<unlockLevels[i]&&!owned;let c=a[3],p=a[4],factor=m,prefix='';if(owned&&star&&i!==active){b.parentElement.querySelector('small').textContent='Бонус не действует';return}if(!owned&&star){const prev=starIds[starIds.indexOf(i)-1];if(prev!==undefined){c-=items[prev][3];p-=items[prev][4];prefix='Прирост при замене: '}}if(locked){factor=[1,1,2,3,4,5,7,9,12,16][unlockLevels[i]-1];prefix='На ур. '+unlockLevels[i]+': '+prefix}b.parentElement.querySelector('small').textContent=prefix+bonusText(c,p,factor)})}
-let previousStage=null,previousReady=null;function render(){$('collection').textContent=s.decor.length+' / '+items.length;renderAchievements();let stage=limits.reduce((a,t,i)=>s.total>=t?i:a,0);if(previousStage!==null&&stage>previousStage)audio.play("level");previousStage=stage;updateBonusLabels(stage);$('mult').textContent='Множитель дохода уровня: ×'+multiplier();$('balance').textContent='❄ '+fmt(s.snow);$('rates').textContent=`+${gain()} / ${passive().toLocaleString('ru-RU',{maximumFractionDigits:1})}`;$('stage').textContent=stages[stage];$('level').textContent=`Уровень ${stage+1} из ${stages.length}`;$('progress').textContent=stage===stages.length-1?'Максимум':`${fmt(s.total)} / ${fmt(limits[stage+1])}`;$('bar').style.width=(stage===stages.length-1?100:100*(s.total-limits[stage])/(limits[stage+1]-limits[stage]))+'%';$('click').textContent=`❄ Получить +${gain()} снежинок`;pb.textContent=`❄ ${fmt(pc())} · ур. ${s.power}`;pb.disabled=s.snow<pc();helperCount.textContent=`Куплено: ${fmt(s.helpers)} шт.`;helperButtons.forEach(([n,b])=>b.disabled=s.snow<hc()*n);buttons.forEach((b,i)=>{let owned=s.decor.includes(i),locked=stage+1<unlockLevels[i]&&!owned;b.disabled=owned||locked||!starReady(i)||s.snow<items[i][2];b.textContent=owned?(starIds.includes(i)&&i!==activeStar()?'Заменена ✓':'Украшено ✓'):locked?'🔒 Уровень '+unlockLevels[i]:'❄ '+fmt(items[i][2]);b.parentElement.classList.toggle('locked',locked);b.parentElement.querySelector('.unlock').textContent=owned?(starIds.includes(i)&&i!==activeStar()?'В коллекции, бонус не действует':'Уже на ёлке'):!starReady(i)?'Сначала купи предыдущую звезду':locked?'Откроется на уровне '+unlockLevels[i]+' · ❄ '+fmt(items[i][2]):'Доступно с уровня '+unlockLevels[i]});let wait=Math.max(0,Math.ceil((s.gift-Date.now())/1000));if(previousReady===false&&wait===0)audio.play("ready");previousReady=wait===0;$('gift').disabled=wait>0;$('santaGift').hidden=wait>0;$('gift').textContent=wait?`🎁 Следующий подарок через ${wait} с`:'🎁 Открыть подарок';art(stage)}function click(){if(adBusy||platformPaused)return;tick();let n=gain();s.clicks++;earn(n);audio.play("click");save();render();let p=document.createElement('span');p.className='spark';p.textContent='+'+n;$('scene').append(p);setTimeout(()=>p.remove(),650)}$('scene').onclick=$('click').onclick=click;const dialog=$('giftDialog');
+let previousStage=null,previousReady=null;function render(){$('collection').textContent=s.decor.length+' / '+items.length;renderAchievements();let stage=limits.reduce((a,t,i)=>s.total>=t?i:a,0);if(previousStage!==null&&stage>previousStage)audio.play("level");previousStage=stage;updateBonusLabels(stage);$('mult').textContent='Множитель дохода уровня: ×'+multiplier();$('balance').textContent='❄ '+fmt(s.snow);$('rates').textContent=`+${gain()} / ${passive().toLocaleString('ru-RU',{maximumFractionDigits:1})}`;$('stage').textContent=stages[stage];$('level').textContent=`Уровень ${stage+1} из ${stages.length}`;$('progress').textContent=stage===stages.length-1?'Максимум':`${fmt(s.total)} / ${fmt(limits[stage+1])}`;$('bar').style.width=(stage===stages.length-1?100:100*(s.total-limits[stage])/(limits[stage+1]-limits[stage]))+'%';$('click').textContent=`❄ Получить +${gain()} снежинок`;pb.textContent=`❄ ${fmt(pc())} · ур. ${s.power}`;pb.disabled=s.snow<pc();helperCount.textContent=`Куплено: ${fmt(s.helpers)} шт.`;helperButtons.forEach(([n,b])=>b.disabled=s.snow<hc()*n);buttons.forEach((b,i)=>{let owned=s.decor.includes(i),locked=stage+1<unlockLevels[i]&&!owned;b.disabled=owned||locked||!starReady(i)||s.snow<items[i][2];b.textContent=owned?(starIds.includes(i)&&i!==activeStar()?'Заменена ✓':'Украшено ✓'):locked?'🔒 Уровень '+unlockLevels[i]:'❄ '+fmt(items[i][2]);b.parentElement.classList.toggle('locked',locked);b.parentElement.querySelector('.unlock').textContent=owned?(starIds.includes(i)&&i!==activeStar()?'В коллекции, бонус не действует':'Уже на ёлке'):!starReady(i)?'Сначала купи предыдущую звезду':locked?'Откроется на уровне '+unlockLevels[i]+' · ❄ '+fmt(items[i][2]):'Доступно с уровня '+unlockLevels[i]});let wait=Math.max(0,Math.ceil((s.gift-Date.now())/1000));if(previousReady===false&&wait===0)audio.play("ready");previousReady=wait===0;$('gift').disabled=wait>0;$('santaGift').hidden=wait>0;$('gift').textContent=wait?`🎁 Следующий подарок через ${wait} с`:'🎁 Открыть подарок';art(stage)}function click(){if(adBusy||platformPaused||cloudBlocked||cloudSuspended)return;tick();let n=gain();s.clicks++;earn(n);audio.play("click");save();render();let p=document.createElement('span');p.className='spark';p.textContent='+'+n;$('scene').append(p);setTimeout(()=>p.remove(),650)}$('scene').onclick=$('click').onclick=click;const dialog=$('giftDialog');
 // VK Bridge integration
 
-function openGift(){if(adBusy||Date.now()<s.gift)return;tick();if(!s.giftAmount){s.giftAmount=Math.floor(Math.max(20,gain()*8+passive()*12)* (0.85+Math.random()*.3));save()}$('giftAmount').textContent='Твой подарок: '+fmt(s.giftAmount)+' ❄ · с рекламой: '+fmt(s.giftAmount*3)+' ❄';$('adStatus').textContent=adSdk?'Реклама добровольная.':'Реклама доступна внутри VK Игр.';$('adGift').disabled=!adSdk;dialog.showModal();syncGameplay()}
-function collectGift(mult){if(Date.now()<s.gift||!s.giftAmount)return;tick();const n=s.giftAmount*mult;s.giftAmount=0;s.gift=Date.now()+180000;earn(n);audio.play("gift");save();dialog.close();$('toast').textContent='Дед Мороз: +'+fmt(n)+' ❄';render()}
-function syncPause(){const paused=adBusy||platformPaused;audio.pause(paused);$('giftDialog').inert=platformPaused;document.querySelector('main').inert=paused;syncGameplay()}
+function openGift(){if(adBusy||platformPaused||cloudBlocked||cloudSuspended||Date.now()<s.gift)return;tick();if(!s.giftAmount){s.giftAmount=Math.floor(Math.max(20,gain()*8+passive()*12)* (0.85+Math.random()*.3));save()}$('giftAmount').textContent='Твой подарок: '+fmt(s.giftAmount)+' ❄ · с рекламой: '+fmt(s.giftAmount*3)+' ❄';$('adStatus').textContent=adSdk?'Реклама добровольная.':'Реклама доступна внутри VK Игр.';$('adGift').disabled=!adSdk;dialog.showModal();syncGameplay()}
+function collectGift(mult){if(Date.now()<s.gift||!s.giftAmount)return;tick();const n=s.giftAmount*mult;s.giftAmount=0;s.gift=Date.now()+180000;earn(n);audio.play("gift");importantSave();dialog.close();$('toast').textContent='Дед Мороз: +'+fmt(n)+' ❄';render()}
+function syncPause(){const paused=adBusy||platformPaused||cloudBlocked||cloudSuspended;audio.pause(paused);$('giftDialog').inert=platformPaused;document.querySelector('main').inert=paused;syncGameplay()}
 function syncGameplay(){ /* VK Bridge does not use Yandex GameplayAPI. */ }
 function lockAd(v){tick();adBusy=v;s.last=Date.now();syncPause();for(const id of ['freeGift','adGift','closeGift'])$(id).disabled=v; if(!v)$('adGift').disabled=!adSdk;save()}
- dialog.addEventListener('close',syncGameplay);
-$('gift').onclick=$('santaGift').onclick=openGift;$('freeGift').onclick=()=>{if(!adBusy&&!platformPaused){collectGift(1);maybeFullscreen()}};$('closeGift').onclick=()=>{if(!adBusy)dialog.close()};dialog.addEventListener('cancel',e=>{if(adBusy)e.preventDefault()});
+ dialog.addEventListener('close',()=>{syncGameplay();if(cloudAgain)scheduleCloud()});
+$('gift').onclick=$('santaGift').onclick=openGift;$('freeGift').onclick=()=>{if(!adBusy&&!platformPaused&&!cloudBlocked&&!cloudSuspended){collectGift(1);maybeFullscreen()}};$('closeGift').onclick=()=>{if(!adBusy)dialog.close()};dialog.addEventListener('cancel',e=>{if(adBusy)e.preventDefault()});
 async function showVKAd(format){
  const available=await adSdk.send('VKWebAppCheckNativeAds',{ad_format:format});
  if(available?.result!==true)return false;
@@ -227,24 +233,212 @@ async function showVKAd(format){
  return result?.result===true;
 }
 $('adGift').onclick=async()=>{
- if(adBusy||platformPaused||!adSdk||!s.giftAmount||Date.now()<s.gift)return;
+ if(adBusy||platformPaused||cloudBlocked||cloudSuspended||!adSdk||!s.giftAmount||Date.now()<s.gift)return;
  lockAd(true);$('adStatus').textContent='Загрузка рекламы…';let rewarded=false;
- try{if(await showVKAd('reward')&&s.giftAmount){const n=s.giftAmount*3;s.giftAmount=0;s.gift=Date.now()+180000;earn(n);save();rewarded=true;}}
+ try{if(await showVKAd('reward')&&s.giftAmount){const n=s.giftAmount*3;s.giftAmount=0;s.gift=Date.now()+180000;earn(n);importantSave();rewarded=true;}}
  catch(e){console.warn('VK rewarded ad',e)}
- finally{lockAd(false);if(rewarded){if(dialog.open)dialog.close();audio.play('gift');$('toast').textContent='Дед Мороз: рекламная награда получена';}else $('adStatus').textContent='Реклама не завершена или недоступна. Бесплатный подарок доступен.';render();}
+ finally{lockAd(false);if(rewarded){if(dialog.open)dialog.close();audio.play('gift');$('toast').textContent='Дед Мороз: рекламная награда получена';}else $('adStatus').textContent='Реклама не завершена или недоступна. Бесплатный подарок доступен.';render();if(cloudAgain)scheduleCloud();}
 };
 let lastFullscreen=Date.now();async function maybeFullscreen(){
- if(!adSdk||adBusy||platformPaused||document.hidden||dialog.open||Date.now()-lastFullscreen<300000)return;
+ if(!adSdk||adBusy||platformPaused||cloudBlocked||cloudSuspended||document.hidden||dialog.open||Date.now()-lastFullscreen<300000)return;
  lastFullscreen=Date.now();lockAd(true);
- try{await showVKAd('interstitial')}catch(e){console.warn('VK interstitial',e)}finally{lockAd(false);render()}
+ try{await showVKAd('interstitial')}catch(e){console.warn('VK interstitial',e)}finally{lockAd(false);render();if(cloudAgain)scheduleCloud()}
 }
-$('reset').onclick=()=>{if(!adBusy&&confirm('Удалить весь игровой прогресс?')){s=fresh();previousStage=null;previousReady=null;$('toast').textContent='';save();render()}};$('snowflakes').innerHTML=Array.from({length:35},(_,i)=>`<circle class="flake" cx="${(i*73+17)%320}" cy="${(i*47)%300}" r="${i%4===0?2:1}" fill="white" opacity=".7" style="animation-duration:${5+i%7}s;animation-delay:-${i%9}s"/>`).join('');setInterval(()=>{tick();render()},250);setInterval(save,3000);addEventListener('pagehide',()=>{tick();save()});document.addEventListener('visibilitychange',()=>{tick();save();render();syncGameplay()});render();save();
-(async()=>{try{
- if(location.protocol==='file:'||(!location.search.includes('vk_app_id=')&&window.parent===window&& !window.ReactNativeWebView))return;
- await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js';script.onload=resolve;script.onerror=reject;document.head.append(script)});
- const bridge=window.vkBridge;if(!bridge)throw new Error('VK Bridge unavailable');
- await bridge.send('VKWebAppInit');adSdk=bridge;
- bridge.subscribe(({detail})=>{if(detail?.type==='VKWebAppViewHide'){tick();platformPaused=true;syncPause();save()}else if(detail?.type==='VKWebAppViewRestore'){platformPaused=false;s.last=Date.now();syncPause()}});
- if(dialog.open&&!adBusy){$('adGift').disabled=false;$('adStatus').textContent='Реклама добровольная.'}
- }catch(e){console.warn('VK Bridge unavailable',e)}})();
+$('reset').onclick=()=>{if(!adBusy&&!cloudBlocked&&!cloudSuspended&&confirm('Удалить весь игровой прогресс?')){s=fresh();previousStage=null;previousReady=null;$('toast').textContent='';importantSave();render()}};$('snowflakes').innerHTML=Array.from({length:35},(_,i)=>`<circle class="flake" cx="${(i*73+17)%320}" cy="${(i*47)%300}" r="${i%4===0?2:1}" fill="white" opacity=".7" style="animation-duration:${5+i%7}s;animation-delay:-${i%9}s"/>`).join('');// v0.12.3-VK: cloud snapshots; one complete state per account.
+const CLOUD_KEY='elka_progress_v1', MIGRATION_KEY=key+'-vk-owner';
+let cloudBase=null, cloudBaseline=null, cloudPending=null, cloudBridge=null, cloudAccount=null;
+let localReady=!vkContext, cloudRunning=false, cloudAgain=false, cloudTimer=0, cloudConflict=null;
+let cloudLastAttempt=0, cloudStatusText='', cloudLocalOK=true;
+const fingerprint=state=>JSON.stringify([state.snow,state.total,state.power,state.helpers,state.decor,state.gift,state.giftAmount,state.clicks,state.claimed]);
+const clone=state=>JSON.parse(JSON.stringify(state));
+const progressExists=state=>state.total>0||state.clicks>0||state.power>1||state.helpers>0||state.decor.length>0||state.claimed.length>0;
+const validNumber=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0;
+function validatedState(raw){
+ if(!raw||typeof raw!=='object'||!validNumber(raw.snow)||!validNumber(raw.total)||!Number.isInteger(raw.power)||raw.power<1||!Number.isInteger(raw.helpers)||raw.helpers<0||!Array.isArray(raw.decor)||raw.decor.some(x=>!Number.isInteger(x)||x<0||x>=items.length)||!validNumber(raw.last)||!validNumber(raw.gift))throw Error('Invalid save');
+ const state={...fresh(),...raw};
+ if(!validNumber(state.giftAmount)||!Number.isInteger(state.clicks)||state.clicks<0||!Array.isArray(state.claimed)||state.claimed.some(x=>typeof x!=='string'||!achievements.some(a=>a[0]===x)))throw Error('Invalid save');
+ state.decor=[...new Set(state.decor)];state.claimed=[...new Set(state.claimed)];
+ return {snow:state.snow,total:state.total,power:state.power,helpers:state.helpers,decor:state.decor,last:state.last,gift:state.gift,giftAmount:state.giftAmount,clicks:state.clicks,claimed:state.claimed};
+}
+function cloudStatus(text,kind='normal'){
+ cloudStatusText=text;const el=$('cloudStatus');el.textContent=text;el.dataset.kind=kind;
+}
+function readLocal(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
+function accountKey(){return key+'-vk-'+cloudAccount}
+function safeSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
+function persistLocal(){
+ if(!localReady)return;
+ if(vkContext){
+   if(!cloudAccount)return;
+   cloudLocalOK=safeSet(accountKey(),{state:s,base:cloudBase,baseline:cloudBaseline,pending:cloudPending});
+ }else cloudLocalOK=safeSet(key,s);
+ if(!cloudLocalOK&&!cloudBridge)cloudStatus('⚠ Сохранение на устройстве недоступно','warn');
+}
+function backupState(state,reason){
+ if(cloudAccount)safeSet(accountKey()+'-backup',{state:clone(state),reason,at:Date.now()});
+}
+function localDirty(){return cloudBaseline===null?progressExists(s):fingerprint(s)!==cloudBaseline}
+function loadAccount(id){
+ cloudAccount=id;let record=readLocal(accountKey());
+ if(record){
+   try{
+     s=validatedState(record.state);
+     cloudBase=typeof record.base==='string'?record.base:null;
+     cloudBaseline=typeof record.baseline==='string'?record.baseline:null;
+     cloudPending=record.pending&&typeof record.pending.rev==='string'&&typeof record.pending.sig==='string'?record.pending:null;
+     localReady=true;return;
+   }catch(e){console.warn('Invalid local snapshot',e)}
+ }
+ let legacy=readLocal(key),owner=readLocal(MIGRATION_KEY);
+ if(legacy&&(!owner||String(owner)===id)){
+   try{s=validatedState(legacy);safeSet(MIGRATION_KEY,id)}catch(e){console.warn('Invalid legacy snapshot',e)}
+ }else s=fresh();
+ cloudBase=null;cloudBaseline=null;cloudPending=null;localReady=true;persistLocal();
+}
+function deadline(p,ms=8000){
+ let timer;return Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('VK timeout')),ms)})]).finally(()=>clearTimeout(timer));
+}
+function bridgeSend(method,params){return deadline(cloudBridge.send(method,params))}
+async function readCloud(){
+ const response=await bridgeSend('VKWebAppStorageGet',{keys:[CLOUD_KEY]});
+ if(!Array.isArray(response?.keys))throw Error('Invalid VK storage response');
+ const entry=response.keys.find(x=>x.key===CLOUD_KEY);
+ if(!entry)throw Error('Missing storage key in response');
+ if(entry.value==='')return null;
+ if(typeof entry.value!=='string')throw Error('Invalid VK value');
+ const raw=JSON.parse(entry.value);
+ if(raw?.version!==1||typeof raw.rev!=='string'||!raw.rev)throw Error('Invalid cloud snapshot');
+ return {rev:raw.rev,state:validatedState(raw.state)};
+}
+function newRevision(){return Date.now().toString(36)+'-'+(globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2))}
+function setBlocked(value){cloudBlocked=value;syncPause()}
+function restoreState(remote){
+ s=clone(remote.state);cloudBase=remote.rev;cloudBaseline=fingerprint(s);cloudPending=null;
+ previousStage=null;previousReady=null;persistLocal();render();
+}
+function applyOffline(){
+ const before=s.snow;tick();if(s.snow-before>=1)$('toast').textContent='Пока тебя не было: +'+fmt(s.snow-before)+' ❄';
+ persistLocal();render();
+}
+function describeSave(state){
+ const level=limits.reduce((a,t,i)=>state.total>=t?i:a,0)+1;
+ return 'Уровень '+level+' · '+fmt(state.snow)+' ❄ · всего '+fmt(state.total)+' ❄ · снеговиков '+fmt(state.helpers)+' · украшений '+state.decor.length;
+}
+function showConflict(remote){
+ backupState(s,'conflict-local');cloudConflict=remote;setBlocked(true);
+ $('cloudVersion').textContent=describeSave(remote.state);$('localVersion').textContent=describeSave(s);
+ cloudStatus('⚠ Выбери сохранение','warn');const box=$('cloudConflict');
+ if(!box.open)box.showModal();
+}
+function resolveConflict(useLocal){
+ if(!cloudConflict)return;
+ const remote=cloudConflict;cloudConflict=null;$('cloudConflict').close();
+ if(useLocal){
+   // Store previous cloud snapshot locally, then recheck its revision before writing.
+   backupState(remote.state,'conflict-cloud');cloudBase=remote.rev;cloudBaseline=fingerprint(remote.state);cloudPending=null;
+ }else{backupState(s,'conflict-local');restoreState(remote)}
+ setBlocked(false);applyOffline();cloudStatus('☁ Синхронизация…');scheduleCloud(true);
+}
+$('useCloud').onclick=()=>resolveConflict(false);
+$('useLocal').onclick=()=>resolveConflict(true);
+$('cloudConflict').addEventListener('cancel',e=>e.preventDefault());
+async function syncCloud(){
+ if(!cloudBridge||!localReady||!cloudAccount||cloudConflict)return;
+ if(adBusy||dialog.open){cloudAgain=true;return}
+ if(cloudRunning){cloudAgain=true;return}
+ clearTimeout(cloudTimer);cloudTimer=0;cloudRunning=true;cloudAgain=false;cloudLastAttempt=Date.now();
+ cloudStatus('☁ Синхронизация…');$('cloudSaveNow').disabled=true;
+ try{
+   const remote=await readCloud();
+   if(adBusy||dialog.open){cloudAgain=true;return}
+   // A previous write might have succeeded even if its acknowledgement was lost.
+   if(remote&&cloudPending&&remote.rev===cloudPending.rev){
+     cloudBase=remote.rev;cloudBaseline=cloudPending.sig;cloudPending=null;persistLocal();
+   }
+   if(remote&&remote.rev!==cloudBase){
+     if(localDirty()&&fingerprint(s)!==fingerprint(remote.state)){
+       showConflict(remote);return;
+     }
+     restoreState(remote);
+   }else if(!remote&&cloudBase!==null){
+     // A missing value following a known revision is suspicious; never overwrite it silently.
+     throw Error('Previously saved cloud revision is missing');
+   }
+   if(cloudBlocked){setBlocked(false);applyOffline()}
+   if(!remote||localDirty()){
+     if(!document.hidden&&!platformPaused)tick();
+     const snapshot=clone(s),rev=newRevision(),sig=fingerprint(snapshot);
+     const value=JSON.stringify({version:1,rev,state:snapshot});
+     if(new TextEncoder().encode(value).length>4096)throw Error('Save exceeds storage limit');
+     cloudPending={rev,sig};persistLocal();
+     const result=await bridgeSend('VKWebAppStorageSet',{key:CLOUD_KEY,value});
+     if(result?.result!==true)throw Error('VK save not acknowledged');
+     cloudBase=rev;cloudBaseline=sig;cloudPending=null;persistLocal();
+   }
+   cloudStatus('☁ Сохранено в '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'}),'ok');
+ }catch(e){
+   console.warn('Cloud sync',e);
+   if(cloudBlocked&&!cloudConflict){setBlocked(false);applyOffline()}
+   cloudStatus(cloudLocalOK?'⚠ Локально · облако недоступно':'⚠ Не удалось сохранить прогресс','warn');
+ }finally{
+   cloudRunning=false;$('cloudSaveNow').disabled=false;
+   if(cloudAgain&&!cloudConflict&&!adBusy&&!dialog.open)scheduleCloud();
+ }
+}
+function scheduleCloud(immediate=false){
+ if(!cloudBridge||!localReady||cloudConflict)return;
+ if(cloudRunning){cloudAgain=true;return}
+ if(immediate){clearTimeout(cloudTimer);cloudTimer=0;void syncCloud();return}
+ if(!cloudTimer)cloudTimer=setTimeout(()=>{cloudTimer=0;void syncCloud()},Math.max(500,2000-(Date.now()-cloudLastAttempt)));
+}
+$('cloudSaveNow').onclick=()=>{tick();persistLocal();scheduleCloud(true)};
+function importantSave(){persistLocal();scheduleCloud()}
+function suspendCloud(){
+ if(!vkContext)return;
+ if(!cloudBlocked&&!platformPaused&&!adBusy)tick();
+ cloudSuspended=true;persistLocal();scheduleCloud(true);
+}
+function resumeCloud(){
+ if(!vkContext||document.hidden||platformPaused)return;
+ cloudSuspended=false;
+ if(adBusy||dialog.open){cloudAgain=true;return}
+ if(cloudConflict)return;
+ if(cloudBridge&&localReady){setBlocked(true);scheduleCloud(true)}
+ else if(localReady){applyOffline()}
+}
+async function initializeVK(){
+ if(!vkContext){cloudStatus('💾 Сохранение на устройстве');return}
+ cloudStatus('☁ Загрузка прогресса…');setBlocked(true);
+ let id=null;
+ try{
+   const launchId=new URLSearchParams(location.search).get('vk_user_id');
+   if(launchId&&/^\d+$/.test(launchId)&&launchId!=='0')id=launchId;
+   await deadline(new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js';script.onload=resolve;script.onerror=reject;document.head.append(script)}));
+   const bridge=window.vkBridge;if(!bridge)throw Error('VK Bridge unavailable');
+   await deadline(bridge.send('VKWebAppInit'));adSdk=bridge;
+   bridge.subscribe(({detail})=>{
+     if(detail?.type==='VKWebAppViewHide'){suspendCloud();platformPaused=true;syncPause()}
+     else if(detail?.type==='VKWebAppViewRestore'){platformPaused=false;syncPause();resumeCloud()}
+   });
+   try{const user=await deadline(bridge.send('VKWebAppGetUserInfo',{}));if(Number.isSafeInteger(user?.id)&&user.id>0)id=String(user.id)}catch(e){console.warn('VK user ID unavailable',e)}
+   if(!id)throw Error('No VK user ID');
+   loadAccount(id);cloudBridge=bridge;$('cloudSaveNow').hidden=false;await syncCloud();
+ }catch(e){
+   console.warn('VK startup',e);
+   if(id&&!localReady)loadAccount(id);
+   setBlocked(false);applyOffline();
+   cloudStatus(localReady?'⚠ Локально · облако недоступно':'⚠ Сохранение недоступно · открой игру через VK','warn');
+ }
+}
+
+setInterval(()=>{tick();render()},250);
+setInterval(save,3000);
+setInterval(()=>{if(!cloudBlocked&&!cloudSuspended&&!document.hidden&&!platformPaused)void syncCloud()},15000);
+addEventListener('pagehide',()=>{if(vkContext)suspendCloud();else{tick();save()}});
+addEventListener('pageshow',e=>{if(e.persisted)resumeCloud()});
+document.addEventListener('visibilitychange',()=>{
+ if(vkContext){if(document.hidden)suspendCloud();else resumeCloud();syncPause()}
+ else{tick();save();render();syncGameplay()}
+});
+render();if(!vkContext)save();void initializeVK();
 </script></body></html>
